@@ -66,4 +66,4 @@ if st.button("Predict Survival"):
         st.error("Model file is missing. Please add model.joblib.")
 
     except Exception as e:
-        st.error("Unable to make prediction. Please check the inputs and model.")
+        st.exception(e)
