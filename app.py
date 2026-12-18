@@ -1,6 +1,12 @@
+
 import streamlit as st
 import pandas as pd
 import joblib
+import os
+
+# Get project folder path
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "model.joblib")
 
 # Feature order
 FEATURES = ["pclass", "sex", "age", "fare"]
@@ -8,29 +14,46 @@ FEATURES = ["pclass", "sex", "age", "fare"]
 # Load trained model
 @st.cache_resource
 def load_model():
-    return joblib.load("model.joblib")
+    return joblib.load(MODEL_PATH)
 
-# Page title
+
+# Page configuration
 st.set_page_config(
     page_title="Titanic Survival Predictor",
     page_icon="🚢"
 )
 
+# App title
 st.title("🚢 Titanic Survival Prediction")
-st.write("Predict the estimated survival chance of a Titanic passenger.")
+
+st.write(
+    "Predict the estimated survival chance of a Titanic passenger."
+)
 
 st.subheader("Enter Passenger Details")
 
 # User inputs
-pclass = st.selectbox("Passenger Class", [1, 2, 3])
+pclass = st.selectbox(
+    "Passenger Class",
+    [1, 2, 3]
+)
 
-sex = st.radio("Gender", ["Female", "Male"])
+sex = st.radio(
+    "Gender",
+    ["Female", "Male"]
+)
 
-age = st.slider("Age", 1, 80, 30)
+age = st.slider(
+    "Age",
+    1, 80, 30
+)
 
-fare = st.slider("Ticket Fare", 0, 500, 30)
+fare = st.slider(
+    "Ticket Fare",
+    0, 500, 30
+)
 
-# Prediction button
+# Prediction
 if st.button("Predict Survival"):
 
     try:
